@@ -21,4 +21,5 @@ On Windows, if the GNU toolchain fails to link the `cdylib`, run the host tests 
 - Behaviour changes need a test. Changes to the public interface, error codes or events need an update to `docs/` and `CHANGELOG.md`.
 - No `unwrap()` outside tests, no floats, no secrets. Testnet and local networks only.
 
-Open work is listed in [docs/wave-issues.md](docs/wave-issues.md).
+The [developer guide](docs/development.md) describes the layout, CI, the tests and the checklist for adding a function. Open work is
+listed in [docs/wave-issues.md](docs/wave-issues.md); keep that file's section layout because `scripts/create-issues.sh` parses it.

@@ -9,3 +9,5 @@
 - Persistent storage with TTL extension on every touch.
 - Tests for authorization, plan ids, validation, the recipient cap, relayed claims, token failure and balance conservation.
 - Wasm cost test at the recipient cap against mainnet per-transaction limits.
+- Documentation: introduction, concepts with worked numbers, reference, errors, events, storage and TTL, cost, integration guide,
+  deployment, security, troubleshooting and a developer guide (`docs/`, GitBook root in `.gitbook.yaml`).
