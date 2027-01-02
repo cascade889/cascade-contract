@@ -119,3 +119,19 @@ passphrase, or the built-in `local` network), fund an identity with the local fr
 - Extend the instance TTL by calling any state-changing function, or `extend_plan` for a plan ([Storage and TTL](storage-and-ttl.md)).
 - Record the contract id, token, network and Wasm hash somewhere your integrators can find them. Do not record secrets.
 - Keep the deployer identity's secret in the CLI keystore or a key manager, not in files in a repository.
+
+## Testnet deployment of release 0.2.0
+
+| Item | Value |
+|---|---|
+| Contract | `CDF3CAYYJHANNARJYDLLQIJ6RHDOAMJIMMU4ETSYRZFXANKVQ5C3BEIV` |
+| Token (native XLM asset contract) | `CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC` |
+| Wasm hash | `9c9dd3bde7a9a7a587a43b823164e951ffc001a2291825172bd869dc9094e153` |
+| Wasm size | 10,716 bytes |
+| Built with | Rust 1.101.0, stellar-cli 30.0.1, soroban-sdk 30.0.0 |
+| Deployed | 2 January 2027 |
+
+The SDK's three-agent example funded one plan on it and claimed all three shares
+([recorded run](https://cascade889.github.io/cascade-sdk/guides/three-agent-demo/#a-recorded-run)). Anyone may use it for testing. Another Rust
+version can produce a slightly different Wasm and hash from the same source. Testnet resets remove the contract; deploy your own with the
+script when that happens.

@@ -9,7 +9,8 @@ A Soroban contract that funds a payout plan once and lets each recipient claim a
 involves several services becomes one funding transaction and one claim per service.
 
 The off-chain half (call-graph validation, exact allocation, transaction building, reconciliation) is the
-[Cascade SDK](https://github.com/cascade889/cascade-sdk). Documentation for this contract is in [docs/](docs/README.md): concepts with
+[Cascade SDK](https://github.com/cascade889/cascade-sdk). Documentation for this contract is at
+[cascade889.github.io/cascade-contract](https://cascade889.github.io/cascade-contract/), built from [docs/](docs/README.md): concepts with
 worked numbers, the full contract reference, events, storage and TTL, cost, an integration guide with `stellar contract invoke`
 examples, deployment and a developer guide.
 
@@ -64,6 +65,14 @@ scripts/deploy-testnet.sh
 Prints `CASCADE_CONTRACT_ID=` and `CASCADE_TOKEN=`. The script refuses every other network and keeps the deployer's key in the
 `stellar` CLI key store. Settings and the manual steps are in [docs/deployment.md](docs/deployment.md).
 
+Release 0.2.0 is deployed on testnet with native test XLM as its token:
+
+| Item | Value |
+|---|---|
+| Contract | `CDF3CAYYJHANNARJYDLLQIJ6RHDOAMJIMMU4ETSYRZFXANKVQ5C3BEIV` |
+| Token | `CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC` |
+| Wasm hash | `9c9dd3bde7a9a7a587a43b823164e951ffc001a2291825172bd869dc9094e153` |
+
 ## Compatibility
 
 soroban-sdk 30.0.0 (Protocol 30). Settles in one SEP-41 token per deployment. Tested with the Stellar Asset Contract.
@@ -79,7 +88,7 @@ claim of that plan needs. Archived entries are restored, for a fee, by the next 
 
 - No cancellation or refund after funding, by design in this release.
 - One token per deployment; at most 16 recipients per plan.
-- Verified with host tests and the Wasm cost test. Restoration of archived entries is tested in the host environment, not on a live
+- Verified with host tests, the Wasm cost test and an end-to-end payout on testnet. Restoration of archived entries is tested in the host environment, not on a live
   network.
 - The cost of tokens other than the Stellar Asset Contract is not measured yet.
 - Not audited. Testnet and local networks only.

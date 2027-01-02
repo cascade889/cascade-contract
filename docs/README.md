@@ -30,7 +30,7 @@ reconciliation) is the [Cascade SDK](https://github.com/cascade889/cascade-sdk),
 
 ## Status
 
-Pre-1.0. The latest release is 0.1.0; this documentation describes `main`, which becomes 0.2.0 (see the
+Pre-1.0. The latest release is 0.2.0 (see the
 [changelog](https://github.com/cascade889/cascade-contract/blob/main/CHANGELOG.md)). Verified by 19 host tests and one ignored test that runs the compiled Wasm against mainnet
 per-transaction resource limits. Built with `soroban-sdk` 30.0.0 (Protocol 30), Rust 1.91 or later, and `stellar-cli` 30 or later
 for building Wasm. See [Development](development.md) for versions and commands.
