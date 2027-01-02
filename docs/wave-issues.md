@@ -42,32 +42,6 @@ Rust, soroban-sdk 30, `stellar contract build`
 
 ---
 
-## test(storage): claim after archival and restoration
-
-- Complexity: Medium
-- Type: test
-
-### Summary
-
-An unclaimed share must stay claimable after its plan entry expires and is restored. Add a test that advances the
-ledger past the TTL, checks the plan entry is archived, restores it with a restore footprint and claims successfully.
-Show that a finalized (claimed) share stays claimed after restoration.
-
-Affected files: `tests/claims.rs` or a new `tests/archival.rs`.
-
-### Acceptance Criteria
-
-- [ ] A test expires and restores the plan entry through the test ledger
-- [ ] An unclaimed share pays after restoration
-- [ ] A claimed share still returns `AlreadyClaimed` after restoration
-- [ ] `outstanding()` matches the unclaimed sum before and after
-
-### Tech Stack
-
-Rust, soroban-sdk testutils (`Ledger`, snapshot source)
-
----
-
 ## docs(events): decoded event fixtures
 
 - Complexity: Trivial
@@ -92,55 +66,6 @@ Rust, soroban-sdk testutils, serde_json (dev-dependency)
 
 ---
 
-## feat(contract): view for one recipient's claim state
-
-- Complexity: Trivial
-- Type: feature
-
-### Summary
-
-Integrators often need one recipient's amount and claim flag, not the whole plan. Add `get_share(plan_id, recipient)`
-returning `AllocationStatus`, with `PlanNotFound` and `NotRecipient` errors.
-
-Affected files: `src/lib.rs`, `tests/claims.rs`, `README.md`, `CHANGELOG.md`.
-
-### Acceptance Criteria
-
-- [ ] `get_share` returns the stored amount and claim flag
-- [ ] Unknown plans and non-recipients return the documented errors
-- [ ] The interface table in the README lists the function
-
-### Tech Stack
-
-Rust, soroban-sdk 30
-
----
-
-## feat(deploy): testnet deployment script
-
-- Complexity: Medium
-- Type: feature
-
-### Summary
-
-Add `scripts/deploy-testnet.sh`: build the Wasm, create a throwaway Friendbot-funded identity, deploy with the native
-Stellar Asset Contract as the token, and print the contract id. Keys stay in the stellar CLI keystore, never in the
-repository. Document the output and how to point the SDK example at it.
-
-Affected files: `scripts/deploy-testnet.sh`, `README.md`, `.env.example`.
-
-### Acceptance Criteria
-
-- [ ] The script prints the contract id and the token address
-- [ ] It refuses any network other than `testnet`
-- [ ] README shows the commands and a sample run
-
-### Tech Stack
-
-Bash, stellar-cli 30
-
----
-
 ## feat(events): emit plan contents on funding
 
 - Complexity: High
@@ -150,6 +75,7 @@ Bash, stellar-cli 30
 
 Indexers must call `get_plan` to learn who was funded. Evaluate and, if it fits the cost budget, add a
 `cascade_allocated` event per recipient (plan id, recipient, amount) so an indexer can rebuild plans from events alone.
+Depends on: docs(events): decoded event fixtures.
 Measure the extra cost at 16 recipients and keep `fund` under the existing guard. Bump `EVENT_VERSION` if the layout of
 existing events changes.
 
@@ -164,3 +90,106 @@ Affected files: `src/events.rs`, `src/lib.rs`, `tests/funding.rs`, `tests/wasm_c
 ### Tech Stack
 
 Rust, soroban-sdk 30 (`contractevent`)
+
+---
+
+## feat(contract): claim several shares of one plan in one transaction
+
+- Complexity: High
+- Type: feature
+
+### Summary
+
+A relayer that pays out a whole plan sends one transaction per recipient today. Add
+`claim_many(plan_id, recipients)` that pays each listed share once, emits one `cascade_claimed` event per share and
+updates `Outstanding` once. Either every listed share is paid or none is.
+
+Affected files: `src/lib.rs`, `tests/claims.rs`, `tests/wasm_cost.rs`, `docs/reference.md`, `docs/cost.md`, `README.md`.
+
+### Acceptance Criteria
+
+- [ ] All listed shares are paid, or the call fails and no balance or claim flag changes
+- [ ] An address listed twice, already paid, or not in the plan returns the documented error
+- [ ] `tests/wasm_cost.rs` measures 16 shares in one call under the 50,000,000 instruction guard
+- [ ] The cost table compares one `claim_many` with 16 single claims
+
+### Tech Stack
+
+Rust, soroban-sdk 30
+
+---
+
+## test(plan): generated cases for plan validation and conservation
+
+- Complexity: Medium
+- Type: test
+
+### Summary
+
+The tests use hand-written allocation lists. Generate many lists from a fixed seed (valid, unsorted, duplicated,
+overflowing, wrong sum) and check that `fund` accepts exactly the valid ones, and that after any order of claims the
+contract's token balance equals `outstanding()`.
+
+Affected files: new `tests/properties.rs`, `docs/development.md`.
+
+### Acceptance Criteria
+
+- [ ] At least 200 generated lists per run, from a seed printed on failure
+- [ ] Rejected lists leave balances and `outstanding()` unchanged
+- [ ] Claims in a random order keep the balance equal to `outstanding()` after every step
+- [ ] The suite still finishes in under a minute in CI
+
+### Tech Stack
+
+Rust, soroban-sdk testutils
+
+---
+
+## feat(scripts): deploy to a local network
+
+- Complexity: Medium
+- Type: feature
+
+### Summary
+
+`scripts/deploy-testnet.sh` covers testnet. Contributors also need a network they can reset. Add
+`scripts/deploy-local.sh` for the Stellar Quickstart container in local mode: check that the container answers, fund an
+identity from its friendbot, deploy, and print the same two lines as the testnet script.
+
+Affected files: `scripts/deploy-local.sh`, `docs/deployment.md`.
+
+### Acceptance Criteria
+
+- [ ] The script stops with a clear message when the container is not running
+- [ ] It refuses any network other than the local one
+- [ ] `docs/deployment.md` shows the commands from an empty machine to a funded plan
+
+### Tech Stack
+
+Bash, Docker, stellar-cli 30
+
+---
+
+## feat(scripts): keep unclaimed plans alive
+
+- Complexity: Medium
+- Type: feature
+
+### Summary
+
+`extend_plan` lets anyone extend a plan, but nobody is told when a plan needs it. Add a script that takes plan ids, reads
+`liveUntilLedgerSeq` of each plan entry from RPC `getLedgerEntries`, and calls `extend_plan` for unclaimed plans with
+fewer than 30 days left.
+
+Affected files: `scripts/extend-plans.sh`, `docs/storage-and-ttl.md`.
+
+### Acceptance Criteria
+
+- [ ] It prints the remaining ledgers of every plan it was given
+- [ ] `--dry-run` sends nothing
+- [ ] Fully claimed plans and plans with enough time left are skipped
+- [ ] `docs/storage-and-ttl.md` shows how to run it on a schedule
+
+### Tech Stack
+
+Bash, stellar-cli 30, jq
