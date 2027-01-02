@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.2.0 (2027-01-02)
 
 - `get_share(plan_id, recipient)`: one recipient's amount and claim flag.
 - `extend_plan` also extends the `Outstanding` entry. In 0.1.0 it could expire while plans were kept alive.
