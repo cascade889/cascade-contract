@@ -7,8 +7,8 @@ number.
 | Code | Name | Raised by | Cause | Fix |
 |---|---|---|---|---|
 | 1 | `PlanExists` | `fund` | A plan already exists under `sha256(payer || job_ref)`, including a fully claimed one | Use a new `job_ref`. If you are retrying after a lost response, read the plan with `get_plan` first |
-| 2 | `PlanNotFound` | `claim`, `get_plan`, `extend_plan` | No plan with this id | Check the plan id (use `plan_id(payer, job_ref)` to recompute it), the contract id and the network |
-| 3 | `NotRecipient` | `claim` | The address has no allocation in the plan | Use an address from `get_plan(...).allocations` |
+| 2 | `PlanNotFound` | `claim`, `get_plan`, `get_share`, `extend_plan` | No plan with this id | Check the plan id (use `plan_id(payer, job_ref)` to recompute it), the contract id and the network |
+| 3 | `NotRecipient` | `claim`, `get_share` | The address has no allocation in the plan | Use an address from `get_plan(...).allocations` |
 | 4 | `AlreadyClaimed` | `claim` | That recipient's share was paid | Nothing to do; check the recipient's balance |
 | 5 | `EmptyPlan` | `fund` | `allocations` is empty | Provide at least one |
 | 6 | `TooManyRecipients` | `fund` | More than 16 allocations | Reduce to at most 16 (`max_recipients()` returns the limit) |

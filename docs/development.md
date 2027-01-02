@@ -25,11 +25,11 @@ On Windows, if the GNU toolchain fails to link the `cdylib`, run with the MSVC t
 |---|---|
 | `cargo fmt --all --check` | Formatting |
 | `cargo clippy --locked --all-targets -- -D warnings` | Lints; warnings are errors |
-| `cargo test --locked` | 17 host tests (the cost test is ignored) |
+| `cargo test --locked` | 19 host tests (the cost test is ignored) |
 | `stellar contract build` | Compiles `target/wasm32v1-none/release/cascade_contract.wasm` |
 | `cargo test --locked --release --test wasm_cost -- --ignored --nocapture` | Cost at 16 recipients against mainnet limits |
 
-Results recorded for this documentation: `claims` 5 passed, `funding` 10 passed, `token_behaviour` 2 passed, `wasm_cost` 1 passed
+Results recorded for this documentation: `archival` 1 passed, `claims` 6 passed, `funding` 10 passed, `token_behaviour` 2 passed, `wasm_cost` 1 passed
 when run with `--ignored` against the Wasm.
 
 ## Repository layout
@@ -43,9 +43,11 @@ src/events.rs           EVENT_VERSION, Funded, Claimed
 tests/common/mod.rs     fixture (SAC token, registered contract, helpers)
 tests/funding.rs        funding, auth, ids, validation, cap, vectors
 tests/claims.rs         claims, relaying, conservation, TTL extension
+tests/archival.rs       claims after entries were archived and restored
 tests/token_behaviour.rs  failing and fee-charging tokens
 tests/wasm_cost.rs      compiled-Wasm resource use (ignored by default)
 docs/                   this documentation (GitBook root; see .gitbook.yaml) and wave-issues.md
+scripts/deploy-testnet.sh  builds and deploys to testnet
 scripts/create-issues.sh  creates GitHub issues from docs/wave-issues.md
 .github/workflows/ci.yml  CI
 ```
@@ -90,6 +92,8 @@ token (`register_stellar_asset_contract_v2`) and registers `Cascade` with the to
 | `partial_claims_keep_balances_and_plan_state_consistent` | Balances, `claimed` and `outstanding` stay consistent |
 | `outstanding_tracks_several_plans` | Conservation across plans |
 | `double_claim_stranger_and_unknown_plan_are_rejected` | `AlreadyClaimed`, `NotRecipient`, `PlanNotFound` |
+| `get_share_returns_one_recipient_and_its_claim_state` | One share before and after its claim; `NotRecipient`, `PlanNotFound` |
+| `shares_survive_archival_and_restoration` | Totals and claim state are intact after every entry expired; the open share is paid once |
 | `extend_plan_restores_the_full_ttl` | TTL after funding, after time passes, after `extend_plan`; `PlanNotFound` for an unknown id |
 | `failed_payout_leaves_the_claim_available` | A failing token reverts the claim; a retry succeeds |
 | `fee_on_transfer_token_is_rejected_at_funding` | `TokenMismatch`, nothing moves |

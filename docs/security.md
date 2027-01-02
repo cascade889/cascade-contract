@@ -37,7 +37,7 @@ The contract holds the token balance for every unclaimed share. Funds move only:
 
 | Risk | Detail |
 |---|---|
-| Storage archival | Plans, `Outstanding` and the instance can be archived if untouched for their TTL. Funds stay, but calls need a restore first. `extend_plan` does not extend `Outstanding`. Archival and restoration are not tested; see [Storage and TTL](storage-and-ttl.md) |
+| Storage archival | Plans, `Outstanding` and the instance can be archived if untouched for their TTL. Funds stay, but calls need a restore first. `extend_plan` extends all three. Restoration is tested in the host environment, not on a live network; see [Storage and TTL](storage-and-ttl.md) |
 | Contention | All `fund` and `claim` calls write `Outstanding`, so concurrent transactions on one deployment can conflict |
 | Direct transfers | Tokens sent to the contract address outside `fund` are not tracked and cannot be withdrawn |
 | Non-SAC tokens | Cost and behaviour are not measured with tokens other than the Stellar Asset Contract; the 50,000,000-instruction guard leaves headroom |
@@ -47,12 +47,12 @@ The contract holds the token balance for every unclaimed share. Funds move only:
 ## Review aids
 
 - Source is four files in `src/`, a few hundred lines with comments.
-- The Wasm embeds its full interface (`contractspecv0`): nine functions, `Allocation`, `AllocationStatus`, `Plan`, the `Error` enum,
+- The Wasm embeds its full interface (`contractspecv0`): ten functions, `Allocation`, `AllocationStatus`, `Plan`, the `Error` enum,
   two events and the `Key` enum. Compare it to [Reference](reference.md).
 - Build metadata in the Wasm records the Rust version and soroban-sdk version used (`rsver`, `rssdkver`).
 - Test with `cargo test --locked` and the cost test ([Development](development.md)).
 
 ## Hardening ideas tracked as work
 
-An archival and restoration test, a second token in the cost test and decoded event fixtures are listed in
-[Wave issues](wave-issues.md). Fuzz and property tests for the contract are not yet tracked there.
+A second token in the cost test, decoded event fixtures and property tests are listed in
+[Wave issues](wave-issues.md).

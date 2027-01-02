@@ -1,7 +1,7 @@
 # Contract reference
 
 Derived from `src/lib.rs`, `src/plan.rs`, `src/storage.rs` and `src/events.rs`, and checked against the interface embedded in the
-compiled Wasm (the `contractspecv0` custom section): nine functions, three structs, one error enum, two events and one storage key
+compiled Wasm (the `contractspecv0` custom section): ten functions, three structs, one error enum, two events and one storage key
 enum. Wasm built with soroban-sdk 30.0.0.
 
 ## Types
@@ -75,10 +75,16 @@ already on the call stack to be called again, so the token cannot re-enter `clai
 Authorization: none. Returns the stored plan or `PlanNotFound`. Reading a plan extends its TTL (when fewer than
 `TTL_THRESHOLD` ledgers remain); simulating the call does not persist anything.
 
+### `get_share(plan_id: BytesN<32>, recipient: Address) -> Result<AllocationStatus, Error>`
+
+Authorization: none. Returns one recipient's amount and claim flag, so a caller does not have to decode the whole plan.
+`PlanNotFound` if the plan does not exist, `NotRecipient` if the address has no share in it. It reads the plan entry and extends its
+TTL under the same rule as `get_plan`.
+
 ### `extend_plan(plan_id: BytesN<32>) -> Result<(), Error>`
 
 Authorization: none; anyone may pay to keep a plan alive. Returns `PlanNotFound` if the plan entry does not exist. Otherwise extends
-the plan entry and the contract instance. It does **not** extend the `Outstanding` entry.
+the plan entry, the `Outstanding` entry and the contract instance: everything a later `claim` of that plan reads.
 
 ### `outstanding() -> i128`
 
@@ -106,8 +112,8 @@ Authorization: none. Returns 16.
 | `__constructor` | instance (`Token`) | nothing |
 | `fund` | plan, `Outstanding`, instance TTL | `cascade_funded` |
 | `claim` | plan, `Outstanding`, instance TTL | `cascade_claimed` |
-| `get_plan` | plan TTL | nothing |
-| `extend_plan` | plan TTL, instance TTL | nothing |
+| `get_plan`, `get_share` | plan TTL | nothing |
+| `extend_plan` | plan TTL, `Outstanding` TTL, instance TTL | nothing |
 | `plan_id`, `outstanding`, `token`, `max_recipients` | nothing | nothing |
 
 ## Errors
@@ -145,7 +151,7 @@ See [Errors](errors.md). In short:
 | Recipients per plan | 1 to 16 | `plan::validate`, `MAX_RECIPIENTS` |
 | Allocation amount | 1 to `i128::MAX`, and the sum must equal `total` | `plan::validate` |
 | Tokens per deployment | 1 | constructor |
-| Compiled size | 25,184 bytes in the recorded build | [Cost](cost.md) |
+| Compiled size | 10,678 bytes in the recorded build | [Cost](cost.md) |
 
 ## Build profile
 

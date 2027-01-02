@@ -16,7 +16,7 @@ reconciliation) is the [Cascade SDK](https://github.com/cascade889/cascade-sdk),
    moves and nothing is stored.
 3. **Pays shares once.** `claim(plan_id, recipient)` pays the stored amount to the stored recipient, once, and emits
    `cascade_claimed`. Anyone can submit it, because the caller cannot change where the money goes or how much.
-4. **Reports state.** `get_plan`, `outstanding`, `token`, `max_recipients` and `plan_id` are read-only helpers. `extend_plan`
+4. **Reports state.** `get_plan`, `get_share`, `outstanding`, `token`, `max_recipients` and `plan_id` are read-only helpers. `extend_plan`
    extends storage lifetimes.
 
 ## What the contract does not do
@@ -30,7 +30,8 @@ reconciliation) is the [Cascade SDK](https://github.com/cascade889/cascade-sdk),
 
 ## Status
 
-Version 0.1.0, pre-1.0, unreleased. Verified by 17 host tests and one ignored test that runs the compiled Wasm against mainnet
+Pre-1.0. The latest release is 0.1.0; this documentation describes `main`, which becomes 0.2.0 (see the
+[changelog](https://github.com/cascade889/cascade-contract/blob/main/CHANGELOG.md)). Verified by 19 host tests and one ignored test that runs the compiled Wasm against mainnet
 per-transaction resource limits. Built with `soroban-sdk` 30.0.0 (Protocol 30), Rust 1.91 or later, and `stellar-cli` 30 or later
 for building Wasm. See [Development](development.md) for versions and commands.
 
@@ -43,7 +44,8 @@ for building Wasm. See [Development](development.md) for versions and commands.
 | `fund(job_ref, payer, total, allocations)` | `payer` | Validates, pulls `total`, stores the plan, emits `cascade_funded`, returns the plan id |
 | `claim(plan_id, recipient)` | none | Pays the stored share once, emits `cascade_claimed`, returns the amount |
 | `get_plan(plan_id)` | none | The plan with per-recipient claim state |
-| `extend_plan(plan_id)` | none | Extends the TTL of the plan and the contract instance |
+| `get_share(plan_id, recipient)` | none | One recipient's amount and claim flag |
+| `extend_plan(plan_id)` | none | Extends the TTL of the plan, the outstanding total and the contract instance |
 | `outstanding()` | none | Sum of funded, unclaimed amounts across all plans |
 | `token()` / `max_recipients()` | none | Deployment settings (token address; 16) |
 
