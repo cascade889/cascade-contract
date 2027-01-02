@@ -90,6 +90,28 @@ fn double_claim_stranger_and_unknown_plan_are_rejected() {
 }
 
 #[test]
+fn get_share_returns_one_recipient_and_its_claim_state() {
+    let f = setup();
+    let (id, rs) = funded(&f, 1, &[70, 30]);
+    f.client.claim(&id, &rs[0]);
+    let paid = f.client.get_share(&id, &rs[0]);
+    assert_eq!(
+        (paid.recipient, paid.amount, paid.claimed),
+        (rs[0].clone(), 70, true)
+    );
+    let open = f.client.get_share(&id, &rs[1]);
+    assert_eq!(
+        (open.recipient, open.amount, open.claimed),
+        (rs[1].clone(), 30, false)
+    );
+
+    let err =
+        |plan: &BytesN<32>, who: &Address| f.client.try_get_share(plan, who).unwrap_err().unwrap();
+    assert_eq!(err(&id, &Address::generate(&f.env)), Error::NotRecipient);
+    assert_eq!(err(&job(&f.env, 99), &rs[0]), Error::PlanNotFound);
+}
+
+#[test]
 fn extend_plan_restores_the_full_ttl() {
     let f = setup();
     let (id, _) = funded(&f, 1, &[10, 10]);

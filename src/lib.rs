@@ -138,8 +138,22 @@ impl Cascade {
         storage::get_plan(&env, &plan_id).ok_or(Error::PlanNotFound)
     }
 
-    /// Extend the TTL of the plan and of the contract so unclaimed shares are not
-    /// archived. Anyone may call.
+    /// Return one recipient's amount and claim state, so a caller need not decode the plan.
+    pub fn get_share(
+        env: Env,
+        plan_id: BytesN<32>,
+        recipient: Address,
+    ) -> Result<AllocationStatus, Error> {
+        storage::get_plan(&env, &plan_id)
+            .ok_or(Error::PlanNotFound)?
+            .allocations
+            .iter()
+            .find(|a| a.recipient == recipient)
+            .ok_or(Error::NotRecipient)
+    }
+
+    /// Extend the TTL of the plan, of the outstanding total and of the contract, so a
+    /// claim of an unclaimed share finds every entry it needs. Anyone may call.
     pub fn extend_plan(env: Env, plan_id: BytesN<32>) -> Result<(), Error> {
         if !storage::has_plan(&env, &plan_id) {
             return Err(Error::PlanNotFound);
