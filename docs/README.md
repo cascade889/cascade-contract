@@ -5,7 +5,7 @@ One agent job that involves several services becomes one funding transaction and
 
 This documentation covers the contract. The off-chain half (call-graph validation, exact allocation, transaction building,
 reconciliation) is the [Cascade SDK](https://github.com/cascade889/cascade-sdk), whose
-[documentation](https://github.com/cascade889/cascade-sdk/tree/main/docs) also explains the product from the payer's side.
+[documentation](https://cascade889.github.io/cascade-sdk/) also explains the product from the payer's side.
 
 ## What the contract does
 
@@ -30,7 +30,7 @@ reconciliation) is the [Cascade SDK](https://github.com/cascade889/cascade-sdk),
 
 ## Status
 
-Pre-1.0. The latest release is 0.2.0 (see the
+Pre-1.0. The current version is 0.2.0 (see the
 [changelog](https://github.com/cascade889/cascade-contract/blob/main/CHANGELOG.md)). Verified by 19 host tests and one ignored test that runs the compiled Wasm against mainnet
 per-transaction resource limits. Built with `soroban-sdk` 30.0.0 (Protocol 30), Rust 1.91 or later, and `stellar-cli` 30 or later
 for building Wasm. See [Development](development.md) for versions and commands.
@@ -81,4 +81,4 @@ Contract:  flag share -> reduce outstanding -> transfer to recipient -> cascade_
 
 Both repositories share three vectors (plan id, canonical order, allocation) so that the SDK and the contract agree on the plan
 id and the ordering. See [Concepts](concepts.md#plan-id) and the SDK's
-[receipts and vectors reference](https://github.com/cascade889/cascade-sdk/blob/main/docs/reference/receipts-and-vectors.md).
+[receipts and vectors reference](https://cascade889.github.io/cascade-sdk/reference/receipts-and-vectors/).

@@ -3,7 +3,7 @@
 Cascade has not been audited and has not been deployed to mainnet. Use testnet and local networks only. To report a
 vulnerability, use GitHub's "Report a vulnerability" on this repository's Security tab and do not open a public issue; see
 [SECURITY.md](https://github.com/cascade889/cascade-contract/blob/main/SECURITY.md). The product-level
-[threat model](https://github.com/cascade889/cascade-sdk/blob/main/docs/security/threat-model.md) in the SDK documentation covers
+[threat model](https://cascade889.github.io/cascade-sdk/security/threat-model/) in the SDK documentation covers
 both repositories; this page is the contract's view.
 
 ## What the contract holds and guarantees

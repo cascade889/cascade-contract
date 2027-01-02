@@ -51,7 +51,7 @@ stellar contract invoke --id $CASCADE_ID --source-account payer -- plan_id --pay
 The result must equal the SDK's `derivePlanId(PAYER, JOB_REF)`, which is a good end-to-end check that your client builds the
 same bytes as the contract. For the SDK's test payer `GBB2OLTRIQAXMLPWNNUME3P334TIFKXMT4SHJ3FEME7EESQPXL6TZAU6` and this job
 reference, the plan id is `d56dbb7740ce9ccacd59ecccf23afe02d8f4b86c070783eb00be73d217b1e85c` (see the SDK's
-[concepts page](https://github.com/cascade889/cascade-sdk/blob/main/docs/concepts.md)); for the shared vector payer and job
+[concepts page](https://cascade889.github.io/cascade-sdk/concepts/)); for the shared vector payer and job
 reference it is `8516ca937f7e37a1b972d1112befbb25ee0246560df2d5819314ad53fb044b6a`.
 
 ## 3. Build the allocations
@@ -138,7 +138,7 @@ import { fundArgs } from "@cascade889/cascade-sdk";
 const operation = new Contract(contractId).call("fund", ...fundArgs(plan));
 ```
 
-See the SDK's [integration guide](https://github.com/cascade889/cascade-sdk/blob/main/docs/guides/integrators.md).
+See the SDK's [integration guide](https://cascade889.github.io/cascade-sdk/guides/integrators/).
 
 ## From another language
 
