@@ -73,8 +73,13 @@ pub fn add_outstanding(env: &Env, delta: i128) -> Result<(), Error> {
         .checked_add(delta)
         .ok_or(Error::Overflow)?;
     env.storage().persistent().set(&Key::Outstanding, &next);
+    bump_outstanding(env);
+    Ok(())
+}
+
+/// The entry exists once any plan has been funded.
+pub fn bump_outstanding(env: &Env) {
     env.storage()
         .persistent()
         .extend_ttl(&Key::Outstanding, TTL_THRESHOLD, TTL_EXTEND_TO);
-    Ok(())
 }

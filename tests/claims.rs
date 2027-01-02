@@ -136,7 +136,7 @@ fn extend_plan_restores_the_full_ttl() {
     f.env.ledger().with_mut(|l| l.sequence_number += elapsed);
     assert_eq!(ttls(), [TTL_EXTEND_TO - elapsed; 2]);
     f.client.extend_plan(&id);
-    assert_eq!(ttls(), [TTL_EXTEND_TO - elapsed, TTL_EXTEND_TO]);
+    assert_eq!(ttls(), [TTL_EXTEND_TO; 2]);
 
     let missing = f.client.try_extend_plan(&job(&f.env, 99));
     assert_eq!(missing.unwrap_err().unwrap(), Error::PlanNotFound);

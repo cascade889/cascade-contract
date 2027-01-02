@@ -159,6 +159,7 @@ impl Cascade {
             return Err(Error::PlanNotFound);
         }
         storage::bump_plan(&env, &plan_id);
+        storage::bump_outstanding(&env);
         storage::bump_instance(&env);
         Ok(())
     }
