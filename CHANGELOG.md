@@ -7,6 +7,7 @@
 - Test that shares survive archival and restoration of every entry.
 - `scripts/deploy-testnet.sh`: build, deploy and check a testnet contract.
 - Cost figures measured again with the Wasm that stellar-cli 30.0.1 optimizes (10,678 bytes).
+- Documentation site built from `docs/` by `guide/`.
 
 ## 0.1.0 (2026-12-30)
 

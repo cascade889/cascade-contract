@@ -46,10 +46,12 @@ tests/claims.rs         claims, relaying, conservation, TTL extension
 tests/archival.rs       claims after entries were archived and restored
 tests/token_behaviour.rs  failing and fee-charging tokens
 tests/wasm_cost.rs      compiled-Wasm resource use (ignored by default)
-docs/                   this documentation (GitBook root; see .gitbook.yaml) and wave-issues.md
+docs/                   this documentation (published by guide/) and wave-issues.md
 scripts/deploy-testnet.sh  builds and deploys to testnet
 scripts/create-issues.sh  creates GitHub issues from docs/wave-issues.md
-.github/workflows/ci.yml  CI
+.github/workflows/ci.yml   CI
+.github/workflows/docs.yml builds and publishes the documentation site
+guide/                  generator and theme of the documentation site
 ```
 
 `test_snapshots/` is written by test runs and is listed in `.gitignore`.
@@ -68,6 +70,10 @@ One job, "fmt, clippy, test, wasm", runs on pull requests and pushes to `main` o
 8. `cargo test --locked --release --test wasm_cost -- --ignored --nocapture`
 
 `--locked` fails if `Cargo.lock` would change, so dependency updates must be explicit.
+
+A second workflow, `docs.yml`, builds the documentation site from `docs/` whenever `docs/` or `guide/` changes, and deploys it
+to GitHub Pages from `main`. It fails on a page that `SUMMARY.md` lists but that does not exist, and on a link to a missing
+file. Preview locally with `cd guide && npm ci && npm run dev`.
 
 ## The tests
 
